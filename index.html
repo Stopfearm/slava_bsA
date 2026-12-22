@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Близко — рынок б/у и маркетплейс</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <div class="logo-mark">Б</div>
+        <span class="logo-text">Близко</span>
+      </a>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Искать на Близко" />
+        <button class="search-btn" type="button" onclick="doSearch()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <a href="profile.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Войти
+        </a>
+        <a href="favorites.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          Избранное
+        </a>
+        <a href="create.html">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+          Разместить
+        </a>
+      </div>
+      <a class="plus-btn" href="create.html" aria-label="Разместить">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab active-bu" id="tab-bu" type="button" onclick="switchTab('bu')">Рынок б/у</button>
+      <button class="tab" id="tab-market" type="button" onclick="switchTab('market')">Маркетплейс</button>
+    </div>
+
+    <div id="section-bu">
+      <div class="cats" id="cats-bu">
+        <button class="cat active" data-cat="Все">Все</button>
+        <button class="cat" data-cat="Электроника">Электроника</button>
+        <button class="cat" data-cat="Одежда">Одежда</button>
+        <button class="cat" data-cat="Мебель">Мебель</button>
+        <button class="cat" data-cat="Детское">Детское</button>
+        <button class="cat" data-cat="Спорт">Спорт</button>
+      </div>
+      <div class="section-head">
+        <h2>Рекомендации рядом</h2>
+        <span>до 5 км</span>
+      </div>
+      <div class="grid" id="grid-bu"></div>
+    </div>
+
+    <div id="section-market" class="hide">
+      <div class="cats" id="cats-market">
+        <button class="cat active" data-cat="Все">Все</button>
+        <button class="cat" data-cat="Электроника">Электроника</button>
+        <button class="cat" data-cat="Одежда">Одежда</button>
+        <button class="cat" data-cat="Красота">Красота</button>
+        <button class="cat" data-cat="Дом">Дом</button>
+        <button class="cat" data-cat="Спорт">Спорт</button>
+      </div>
+      <div class="section-head">
+        <h2>Рекомендации магазинов</h2>
+        <span>с доставкой</span>
+      </div>
+      <div class="grid" id="grid-market"></div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a class="nav-item active" href="index.html">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Главная
+      </a>
+      <a class="nav-item" href="index.html#catalog">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        Каталог
+      </a>
+      <a class="nav-item" href="create.html">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4"/></svg>
+        Разместить
+      </a>
+      <a class="nav-item" href="favorites.html">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        Избранное
+      </a>
+      <a class="nav-item" href="profile.html">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Профиль
+      </a>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    let mode = 'bu';
+    let catBu = 'Все';
+    let catMarket = 'Все';
+
+    function switchTab(tab) {
+      mode = tab;
+      const bu = document.getElementById('section-bu');
+      const market = document.getElementById('section-market');
+      const tabBu = document.getElementById('tab-bu');
+      const tabMarket = document.getElementById('tab-market');
+      if (tab === 'bu') {
+        bu.classList.remove('hide');
+        market.classList.add('hide');
+        tabBu.className = 'tab active-bu';
+        tabMarket.className = 'tab';
+      } else {
+        market.classList.remove('hide');
+        bu.classList.add('hide');
+        tabMarket.className = 'tab active-market';
+        tabBu.className = 'tab';
+      }
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const q = (document.getElementById('search').value || '').trim().toLowerCase();
+      if (mode === 'bu') {
+        let list = PRODUCTS_BU;
+        if (catBu !== 'Все') list = list.filter(p => p.cat === catBu);
+        if (q) list = list.filter(p => p.title.toLowerCase().includes(q));
+        renderGrid(document.getElementById('grid-bu'), list);
+      } else {
+        let list = PRODUCTS_MARKET;
+        if (catMarket !== 'Все') list = list.filter(p => p.cat === catMarket);
+        if (q) list = list.filter(p => p.title.toLowerCase().includes(q));
+        renderGrid(document.getElementById('grid-market'), list);
+      }
+    }
+
+    function doSearch() { applyFilter(); }
+
+    document.getElementById('search').addEventListener('input', applyFilter);
+    document.getElementById('search').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+    });
+
+    document.getElementById('cats-bu').addEventListener('click', e => {
+      const btn = e.target.closest('.cat');
+      if (!btn) return;
+      document.querySelectorAll('#cats-bu .cat').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      catBu = btn.dataset.cat;
+      applyFilter();
+    });
+
+    document.getElementById('cats-market').addEventListener('click', e => {
+      const btn = e.target.closest('.cat');
+      if (!btn) return;
+      document.querySelectorAll('#cats-market .cat').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      catMarket = btn.dataset.cat;
+      applyFilter();
+    });
+
+    applyFilter();
+  </script>
+</body>
+</html>
