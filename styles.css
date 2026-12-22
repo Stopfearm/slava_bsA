@@ -12,7 +12,7 @@ img { display: block; max-width: 100%; }
 
 .header {
   position: sticky; top: 0; z-index: 50;
-  background: #fff; border-bottom: 1px solid #e2e8f0;
+  background: #a02b2b; border-bottom: 1px solid #e2e8f0;
 }
 .header-inner {
   max-width: 1100px; 
@@ -25,7 +25,7 @@ img { display: block; max-width: 100%; }
 .logo-mark {
   width: 36px; height: 36px; border-radius: 10px;
   background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #fff; font-weight: 800; font-size: 16px;
+  color: #be9999; font-weight: 800; font-size: 16px;
   display: flex; align-items: center; justify-content: center;
 }
 .logo-text { font-weight: 800; font-size: 18px; }
